@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wojak 밈 생성기</title>
+  <meta name="description" content="브라우저에서 바로 만드는 Wojak 밈 생성기. 캐릭터를 고르고 문구를 넣어 PNG로 저장하세요." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-face" aria-hidden="true"></span>
+        <h1>Wojak 밈 생성기</h1>
+      </div>
+      <p class="tagline">캐릭터를 고르고, 문구를 넣고, 저장하세요. 전부 브라우저에서 끝납니다.</p>
+    </div>
+  </header>
+
+  <main class="app">
+    <!-- 미리보기 -->
+    <section class="preview-panel" aria-label="밈 미리보기">
+      <div class="canvas-wrap">
+        <canvas id="memeCanvas" width="900" height="900"></canvas>
+      </div>
+      <div class="preview-actions">
+        <button id="downloadBtn" class="btn btn-primary" type="button">
+          PNG 다운로드
+        </button>
+        <button id="copyBtn" class="btn btn-secondary" type="button">
+          클립보드에 복사
+        </button>
+      </div>
+      <p id="statusMsg" class="status-msg" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- 컨트롤 -->
+    <section class="controls-panel" aria-label="밈 편집 도구">
+      <div class="control-group">
+        <h2>1. 캐릭터 선택</h2>
+        <div id="characterGrid" class="character-grid" role="listbox" aria-label="Wojak 캐릭터 목록"></div>
+        <label class="upload-label btn btn-secondary" for="imageUpload">
+          내 이미지 업로드
+          <input type="file" id="imageUpload" accept="image/*" hidden />
+        </label>
+      </div>
+
+      <div class="control-group">
+        <h2>2. 문구 입력</h2>
+        <label class="field">
+          <span>위 문구</span>
+          <input type="text" id="topText" placeholder="예: 월요일 아침" maxlength="80" autocomplete="off" />
+        </label>
+        <label class="field">
+          <span>아래 문구</span>
+          <input type="text" id="bottomText" placeholder="예: 출근하는 나" maxlength="80" autocomplete="off" />
+        </label>
+      </div>
+
+      <div class="control-group">
+        <h2>3. 스타일</h2>
+        <label class="field">
+          <span>글자 크기 <output id="fontSizeValue">72</output>px</span>
+          <input type="range" id="fontSize" min="32" max="120" value="72" step="2" />
+        </label>
+        <div class="field-row">
+          <label class="field field-color">
+            <span>글자 색</span>
+            <input type="color" id="textColor" value="#ffffff" />
+          </label>
+          <label class="field field-color">
+            <span>배경 색</span>
+            <input type="color" id="bgColor" value="#f2f2f2" />
+          </label>
+          <label class="field field-check">
+            <input type="checkbox" id="textOutline" checked />
+            <span>글자 외곽선</span>
+          </label>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>모든 처리는 사용자의 브라우저 안에서만 이루어지며, 이미지는 서버로 전송되지 않습니다.</p>
+  </footer>
+
+  <script src="characters.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
